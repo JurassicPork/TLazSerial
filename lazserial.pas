@@ -133,10 +133,12 @@ type
     FDataBits: TDataBits;
     FParity: TParity;
     FStopBits: TStopBits;
-    
+
     FSoftflow, FHardflow: boolean;
     FFlowControl: TFlowControl;
     FRcvLineCRLF : Boolean;
+    FInitialDTR: Boolean;
+    FInitialRTS: Boolean;
 
     FOnRxData: TNotifyEvent;
     FOnStatus: TStatusEvent;
@@ -197,6 +199,8 @@ type
     property SynSer: TBlockSerial read FSynSer write FSynSer;
     property Device: string read FDevice write FDevice;
     property RcvLineCRLF: Boolean read FRcvLineCRLF write FRcvLineCRLF;
+    property InitialDTR: Boolean read FInitialDTR write FInitialDTR default True;
+    property InitialRTS: Boolean read FInitialRTS write FInitialRTS default True;
 
     property OnRxData: TNotifyEvent read FOnRxData write FOnRxData;
     property OnStatus: TStatusEvent read FOnStatus write FOnStatus;
@@ -256,6 +260,8 @@ begin
   FDevice:='COM1';
   {$ENDIF}
   FRcvLineCRLF := False;;
+  FInitialDTR := True;
+  FInitialRTS := True;
 //  FBaudRate:=br115200;
 end;
 
@@ -298,6 +304,9 @@ begin
                  ConstsParity[FParity],
                  ConstsStopBits[FStopBits],
                  FSoftflow, FHardflow);
+
+  FSynSer.RTS := FInitialRTS;
+  FSynSer.DTR := FInitialDTR;
 
   // Launch Thread
   ReadThread := TComPortReadThread.Create(true);
