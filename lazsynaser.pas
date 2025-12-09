@@ -933,8 +933,8 @@ begin
   if hardflow then
     dcb.Flags := dcb.Flags or dcb_OutxCtsFlow or dcb_RtsControlHandshake
   else
-    dcb.Flags := dcb.Flags or dcb_RtsControlEnable;
-  dcb.Flags := dcb.Flags or dcb_DtrControlEnable;
+    dcb.Flags := dcb.Flags or dcb_RtsControlDisable;
+  dcb.Flags := dcb.Flags or dcb_DtrControlDisable;
   if dcb.Parity > 0 then
     dcb.Flags := dcb.Flags or dcb_ParityCheck;
   SetCommState;
@@ -1035,8 +1035,6 @@ begin
   else
   begin
     FInstanceActive:= True;
-    RTS := True;
-    DTR := True;
     Purge;
   end;
   ExceptCheck;
